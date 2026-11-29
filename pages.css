@@ -1,0 +1,42 @@
+/* Shared style for Ramon Cook article and info pages */
+:root{--bg:#0b1117;--panel:#121b24;--line:rgba(255,255,255,.12);--ink:#fff8ec;--soft:#d9ccb4;--teal:#2dd4bf;--gold:#fcd34d;--coral:#fb923c}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.7 Figtree,system-ui,sans-serif;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+a{color:var(--teal);text-underline-offset:3px}
+a:hover{color:var(--gold)}
+.wrap{max-width:700px;margin:0 auto;padding-block:28px 56px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:34px}
+.brand{font:800 20px 'Bricolage Grotesque',Figtree,sans-serif;color:var(--ink);text-decoration:none;letter-spacing:-.01em}
+.brand span{color:var(--gold)}
+.nav{display:flex;gap:18px;font-weight:700;font-size:15px}
+.nav a{color:var(--soft);text-decoration:none}
+.nav a:hover{color:var(--gold)}
+.kicker{font:800 12px Figtree,sans-serif;text-transform:uppercase;letter-spacing:.16em;color:var(--teal);margin:0 0 10px}
+h1{font:800 clamp(30px,6vw,42px)/1.12 'Bricolage Grotesque',Figtree,sans-serif;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+.lede{font-size:19px;color:var(--soft);margin:0 0 30px}
+h2{font:700 24px/1.25 'Bricolage Grotesque',Figtree,sans-serif;margin:40px 0 10px;text-wrap:balance}
+h3{font-size:18px;margin:26px 0 6px}
+p,li{color:#f3e7d2}
+ul,ol{padding-left:1.3em}
+li{margin:6px 0}
+strong{color:var(--ink)}
+.tip{background:var(--panel);border-left:3px solid var(--gold);border-radius:10px;padding:14px 18px;margin:22px 0}
+.tip p{margin:0}
+.scroll{overflow-x:auto;margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:15px;min-width:520px}
+th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--teal);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+td:first-child{color:var(--soft);font-weight:700}
+.cards{display:grid;gap:12px;margin:22px 0}
+.card{display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-decoration:none;color:var(--ink)}
+.card:hover{border-color:var(--teal);color:var(--ink)}
+.card b{display:block;font-size:18px}
+.card span{color:var(--soft);font-size:15px}
+.btn{display:inline-block;background:linear-gradient(135deg,#fde68a,#fcd34d 40%,#fb923c);color:#2a1503;font-weight:800;padding:11px 20px;border-radius:999px;text-decoration:none}
+.btn:hover{color:#2a1503;filter:brightness(1.05)}
+.foot{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+.foot p{color:var(--soft);margin:6px 0}
+.foot nav{display:flex;flex-wrap:wrap;gap:6px 16px;font-weight:700;margin-bottom:10px}
+.updated{font-size:14px;color:var(--soft)}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
