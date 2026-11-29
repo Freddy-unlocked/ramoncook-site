@@ -353,6 +353,21 @@ footer{color:#e2d4bb}
 .card.plan.books .link{border-bottom:1px solid rgba(255,255,255,.12)}
 .card.plan.books .link .th{width:36px;height:36px;font-size:20px;background:rgba(255,255,255,.08);animation:none;box-shadow:none}
 .card.plan.books .link .cover{width:44px;height:66px;object-fit:cover;border-radius:4px;flex:none;box-shadow:0 4px 12px rgba(0,0,0,.5)}
+/* Tiles: the four collapsible sections as clear squares side by side */
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:10px 0 4px}
+.tiles>details.card.plan{position:relative;border:1px solid rgba(255,255,255,.35)!important;border-radius:20px;background:transparent;padding:0;overflow:hidden;transition:transform .18s,border-color .18s,box-shadow .18s}
+.tiles>details.card.plan:not([open]):hover{transform:translateY(-3px);border-color:rgba(252,211,77,.55)!important;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.tiles>details>summary{flex-direction:column;align-items:flex-start;justify-content:space-between;gap:14px;min-height:168px;padding:18px 16px!important}
+.tiles>details>summary .th.emo{width:52px;height:52px;font-size:28px;border-radius:14px}
+.tiles>details>summary .tx{font-size:18px;line-height:1.25;gap:4px}
+.tiles>details>summary small{font-size:13.5px}
+.tiles>details>summary .tx,.tiles>details>summary small{text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 10px rgba(0,0,0,.7)}
+.tiles>details>summary .ar{position:absolute;top:14px;right:16px;font-size:22px}
+.tiles>details[open]{grid-column:1/-1;padding-bottom:16px;background:rgba(6,14,22,.45);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.tiles>details[open]>summary{min-height:0;flex-direction:row;align-items:center}
+.tiles>details[open]>summary .ar{position:static}
+@media (max-width:360px){.tiles{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.tiles>details.card.plan{transition:none}}
 </style>
 </head>
 <body>
@@ -369,6 +384,7 @@ footer{color:#e2d4bb}
   <a class="link" href="https://www.youtube.com/watch?v=SRZ48WTHohw&list=PLxyZGzIVHjfaPmlq7NLFg5pj2LsbtMfW0"><span class="th yt"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="tx">How to Start Investing Today<small>Free beginner video series on YouTube</small></span><span class="ar">→</span></a>
   <a class="link" href="#guide"><span class="th emo" aria-hidden="true">📘</span><span class="tx">Free Beginner Investor Concepts<small>Free guide to the key terms, accounts, and sectors</small></span><span class="ar">→</span></a>
   <a class="link" href="https://www.tradingview.com/?aff_id=1176309" target="_blank" rel="sponsored noopener"><span class="th emo g2" aria-hidden="true">📊</span><span class="tx">TradingView<small>The charts I use to research stocks · $15 off your first plan</small></span><span class="ar">→</span></a>
+  <div class="tiles">
   <details class="card plan books">
     <summary><span class="th emo g4" aria-hidden="true">📚</span><span class="tx">Books that will change how you see money<small>6 reads I recommend to every new investor</small></span><span class="ar">+</span></summary>
     <a class="link book" href="https://www.awin1.com/cread.php?awinmid=92005&amp;awinaffid=3170769&amp;ued=https%3A%2F%2Fbookshop.org%2Fp%2Fbooks%2Fthe-intelligent-investor-third-edition-the-definitive-book-on-value-investing-benjamin-graham%2Fbdc8854036fd9331%3Fean%3D9780063497474" target="_blank" rel="sponsored noopener"><img class="cover" src="https://images-us.bookshop.org/ingram/9780063497474.jpg?v=2c8be235ac02e3ded0b57eddc031d839&amp;width=200" alt="The Intelligent Investor book cover"><span class="tx">The Intelligent Investor<small>Benjamin Graham · the classic on long-term, value investing (3rd ed.)</small></span><span class="ar">→</span></a>
@@ -436,6 +452,7 @@ footer{color:#e2d4bb}
     <a class="link" href="high-yield-savings-account.html"><span class="tx">What a high-yield savings account is<small>Where your emergency fund should live</small></span><span class="ar">→</span></a>
     <a class="link" href="stocks-vs-etfs.html"><span class="tx">Stocks vs. ETFs<small>One company or hundreds at once</small></span><span class="ar">→</span></a>
   </details>
+  </div>
 
   <h2>Personal coaching</h2>
   <section class="card">
