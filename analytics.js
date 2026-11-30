@@ -1,16 +1,5 @@
-/* ramoncook.com — site analytics
- *
- * SETUP (one time, about 3 minutes):
- *   1. Go to analytics.google.com and sign in with your Google account.
- *   2. Admin (bottom left) → Create → Property. Name it "ramoncook.com".
- *   3. Pick Web, enter ramoncook.com, and finish.
- *   4. It shows you a Measurement ID that looks like G-ABC1234XYZ.
- *   5. Paste that ID on the line below, between the quotes. Save. Done.
- *
- * Until a real ID is in place this file does nothing at all — no requests,
- * no cookies, no errors.
- */
-var MEASUREMENT_ID = 'G-REPLACE-WITH-YOUR-ID';
+/* ramoncook.com — site analytics (Google Analytics 4) */
+var MEASUREMENT_ID = 'G-0WLGSNPJR1';
 
 (function () {
   'use strict';
