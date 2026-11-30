@@ -772,7 +772,7 @@ document.querySelectorAll('a.pdf').forEach(a=>a.addEventListener('click',ev=>{if
 dl.save({filename:PDF,data:pdfBlob}).then(()=>{a.textContent='Downloaded ✓'},err=>{a.textContent=err&&err.code==='declined'?'Download cancelled':'Opening PDF…';if(!err||err.code!=='declined')location.href=PDF}).finally(()=>setTimeout(()=>{a.textContent=t},2500))}));
 
 /* Guide signup: an email in, the PDF out */
-const SIGNUP_ENDPOINT='https://formsubmit.co/ajax/frederick@ramoncook.com';
+const SIGNUP_ENDPOINT='https://formsubmit.co/ajax/f3b8e8611e89f2cdcacf94f5cea0d9f4';
 const okEmail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
 const deliverPdf=()=>{if(dl&&pdfBlob){dl.save({filename:PDF,data:pdfBlob}).catch(()=>{location.href=PDF});return}
 const a=document.createElement('a');a.href=PDF;a.download=PDF;a.rel='noopener';document.body.appendChild(a);a.click();a.remove()};
