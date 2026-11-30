@@ -19,6 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="analytics.js" defer></script>
 <style>
 /* VOICE friendly creator link page, like a Beacons profile
    IDEA a phone-width link-in-bio: photo, name, icons, stacked buttons, shop, grid
@@ -370,6 +371,17 @@ footer{color:#e2d4bb}
 @media (prefers-reduced-motion:reduce){.tiles>details.card.plan{transition:none}}
 .tiles>details:last-child:nth-child(odd){grid-column:1/-1}
 .tiles>details:last-child:nth-child(odd):not([open])>summary{min-height:0;flex-direction:row;align-items:center}
+
+/* Guide signup: trade an email for the PDF */
+.card.signup{gap:6px}
+.signup-form{display:flex;flex-direction:column;gap:10px;margin:8px 0 2px}
+.sg-input{width:100%;padding:14px 16px;border-radius:14px;border:1.5px solid rgba(255,255,255,.22);background:rgba(8,20,28,.55);color:#fff8ec;font:600 16px Figtree,system-ui,sans-serif;outline:none;transition:border-color .15s,box-shadow .15s}
+.sg-input::placeholder{color:#b6a992}
+.sg-input:focus{border-color:#5eead4;box-shadow:0 0 0 3px rgba(94,234,212,.25)}
+.sg-input.bad{border-color:#fb7185;box-shadow:0 0 0 3px rgba(251,113,133,.22)}
+.sg-msg:empty{display:none}
+.sg-msg.ok{color:#5eead4;font-weight:700}
+.sg-msg.err{color:#fda4af;font-weight:700}
 </style>
 </head>
 <body>
@@ -385,6 +397,16 @@ footer{color:#e2d4bb}
 
   <a class="link" href="https://www.youtube.com/watch?v=SRZ48WTHohw&list=PLxyZGzIVHjfaPmlq7NLFg5pj2LsbtMfW0"><span class="th yt"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="tx">How to Start Investing Today<small>Free beginner video series on YouTube</small></span><span class="ar">→</span></a>
   <a class="link" href="#guide"><span class="th emo" aria-hidden="true">📘</span><span class="tx">Free Beginner Investor Concepts<small>Free guide to the key terms, accounts, and sectors</small></span><span class="ar">→</span></a>
+  <section class="card signup" id="homeSignup">
+    <h3>Get the free guide</h3>
+    <p>The whole Beginner Investor Concepts guide as a PDF you can keep on your phone. Drop your email and it&rsquo;s yours.</p>
+    <form class="signup-form" novalidate>
+      <input class="sg-input" type="email" name="email" required autocomplete="email" placeholder="you@email.com" aria-label="Your email address">
+      <button class="btn wide" type="submit">Send me the guide</button>
+    </form>
+    <p class="fine sg-msg" role="status" aria-live="polite"></p>
+    <p class="fine">I only email when I have something worth your time, and you can leave whenever you want.</p>
+  </section>
   <a class="link" href="https://www.tradingview.com/?aff_id=1176309" target="_blank" rel="sponsored noopener"><span class="th emo g2" aria-hidden="true">📊</span><span class="tx">TradingView<small>The charts I use to research stocks · $15 off your first plan</small></span><span class="ar">→</span></a>
   <div class="tiles">
   <details class="card plan books">
@@ -558,7 +580,16 @@ footer{color:#e2d4bb}
 <div class="col kit" id="guide" hidden>
   <a class="back" href="#home">← Back</a>
   <header class="top"><h1>Beginner Investor Concepts</h1><div class="handle">Building Long-Term Wealth · Ramon Cook (@_ramoncook)</div></header>
-  <a class="btn wide pdf" href="Beginner-Investor-Concepts.pdf" target="_blank" rel="noopener">Download the PDF</a>
+  <section class="card signup" id="guideSignup">
+    <h3>Keep this guide</h3>
+    <p>Everything on this page as a PDF, so you have it the moment you need it. Drop your email and the download starts.</p>
+    <form class="signup-form" novalidate>
+      <input class="sg-input" type="email" name="email" required autocomplete="email" placeholder="you@email.com" aria-label="Your email address">
+      <button class="btn wide" type="submit">Send me the PDF</button>
+    </form>
+    <p class="fine sg-msg" role="status" aria-live="polite"></p>
+    <p class="fine">I only email when I have something worth your time, and you can leave whenever you want.</p>
+  </section>
   <section class="card g"><h3>Why Should You Invest?</h3>
 <p>Investing allows your money to grow instead of sitting still. Historically, the S&amp;P 500 has averaged around 8–10% annual returns over the long term, compared to traditional savings accounts (~0.5%) and high-yield savings accounts (~3–5%).</p>
 <p>The market does not go up every year, but historically it has produced positive returns roughly 3 out of every 4 years. Short-term declines are normal, but investors who stay invested over time have historically benefited from market growth and compound interest.</p>
@@ -632,7 +663,7 @@ footer{color:#e2d4bb}
 <p class="tip q">“Opportunities are abundant in the market, but you only have a small window to capitalize on them.”</p>
   </section>
   <p class="fine" style="color:#c6d9ff">For educational purposes only. This guide is not financial, tax, or investment advice. Past performance does not guarantee future results.</p>
-  <a class="btn wide pdf" href="Beginner-Investor-Concepts.pdf" target="_blank" rel="noopener">Download the PDF</a>
+  <button class="btn wide pdf" type="button" data-scrollto="guideSignup">Get the PDF</button>
   <a class="btn wide" href="#home">Back to Ramon's page</a>
   <footer>© 2026 Ramon Cook</footer>
 </div>
@@ -747,6 +778,31 @@ const PDF='Beginner-Investor-Concepts.pdf';let dl=null,pdfBlob=null;
 fetch(PDF).then(r=>r.ok?r.blob():null).then(b=>{pdfBlob=b}).catch(()=>{});
 document.querySelectorAll('a.pdf').forEach(a=>a.addEventListener('click',ev=>{if(!dl||!pdfBlob)return;ev.preventDefault();const t=a.textContent;a.textContent='Preparing…';
 dl.save({filename:PDF,data:pdfBlob}).then(()=>{a.textContent='Downloaded ✓'},err=>{a.textContent=err&&err.code==='declined'?'Download cancelled':'Opening PDF…';if(!err||err.code!=='declined')location.href=PDF}).finally(()=>setTimeout(()=>{a.textContent=t},2500))}));
+
+/* Guide signup: an email in, the PDF out */
+const SIGNUP_ENDPOINT='https://formsubmit.co/ajax/frederick@ramoncook.com';
+const okEmail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+const deliverPdf=()=>{if(dl&&pdfBlob){dl.save({filename:PDF,data:pdfBlob}).catch(()=>{location.href=PDF});return}
+const a=document.createElement('a');a.href=PDF;a.download=PDF;a.rel='noopener';document.body.appendChild(a);a.click();a.remove()};
+document.querySelectorAll('form.signup-form').forEach(f=>{
+const input=f.querySelector('input[type=email]'),btn=f.querySelector('button'),msg=f.parentElement.querySelector('.sg-msg');
+const say=(t,cls)=>{if(msg){msg.textContent=t;msg.className='fine sg-msg'+(cls?' '+cls:'')}};
+f.addEventListener('submit',ev=>{ev.preventDefault();
+const email=input.value.trim();
+if(!okEmail(email)){input.classList.add('bad');say('That email does not look quite right — mind checking it?','err');input.focus();return}
+input.classList.remove('bad');
+const label=btn.textContent;btn.disabled=true;btn.textContent='Sending…';say('','');
+fetch(SIGNUP_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+body:JSON.stringify({email:email,_subject:'New guide signup — ramoncook.com',_template:'table',_captcha:'false'})})
+.then(r=>r.json()).then(()=>{f.hidden=true;
+say("You’re in. Your download is starting now — talk soon.",'ok');
+if(window.rcTrack)rcTrack('guide_signup',{method:'site'});
+deliverPdf()})
+.catch(()=>{btn.disabled=false;btn.textContent=label;
+say('That did not go through. Email me at frederick@ramoncook.com and I will send it straight over.','err')})})});
+document.querySelectorAll('[data-scrollto]').forEach(b=>b.addEventListener('click',()=>{
+const el=$(b.dataset.scrollto);if(!el)return;el.scrollIntoView({behavior:'smooth',block:'center'});
+const i=el.querySelector('input');if(i)setTimeout(()=>i.focus({preventScroll:true}),450)}));
 const ETFS=[{t:'BND',n:'a bond ETF',r:2.8},{t:'AOR',n:'a 60/40 stock and bond ETF',r:8.3},{t:'VOO',n:'the S&P 500 ETF',r:10},{t:'QQQM',n:'the low-fee Nasdaq-100 ETF, with bigger swings',r:10.5}];
 const fv=(P,W,R,n)=>{const i=Math.pow(1+R,1/52)-1;if(i===0)return P+W*n;const g=Math.pow(1+i,n);return P*g+W*(g-1)/i};
 const num=id=>{const v=parseFloat($(id).value);return isFinite(v)&&v>0?v:0};
