@@ -373,7 +373,9 @@ footer{color:#e2d4bb}
 .tiles>details:last-child:nth-child(odd):not([open])>summary{min-height:0;flex-direction:row;align-items:center}
 
 /* Guide signup: trade an email for the PDF */
-.card.signup{gap:6px}
+.card.signup,.kit .card.signup{background:rgba(6,14,22,.8);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14)!important;border-radius:20px;padding:22px 20px;gap:8px;text-shadow:none;margin:10px 0}
+.card.signup h3{color:#fff8ec}
+.card.signup p{color:#f3e7d2}
 .signup-form{display:flex;flex-direction:column;gap:10px;margin:8px 0 2px}
 .sg-input{width:100%;padding:14px 16px;border-radius:14px;border:1.5px solid rgba(255,255,255,.22);background:rgba(8,20,28,.55);color:#fff8ec;font:600 16px Figtree,system-ui,sans-serif;outline:none;transition:border-color .15s,box-shadow .15s}
 .sg-input::placeholder{color:#b6a992}
