@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="canonical" href="https://ramoncook.com/how-much-can-i-invest.html">
 <title>How Much Can I Invest? Paycheck Calculator | Ramon Cook</title>
-<meta name="description" content="Free paycheck calculator: enter your pay, bills and spending money to see how much of every check you can invest and how much to put in a high-yield savings account.">
+<meta name="description" content="Free paycheck calculator: enter your pay, bills and spending money to see how much of every check you can invest and how much to put in a high-yield savings account, and when you can invest 100%.">
 <link rel="icon" href="profile.jpg">
 <script src="analytics.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -249,7 +249,8 @@ function calc(k){
   const b=bills.reduce((s,[id])=>s+num(k+'-'+id),0),live=num(k+'-live'),left=inc-b-live;
   const lc=Math.max(left*12/c.per,0),lm=Math.max(left,0);
   const saveTxt=($(k+'-save').value||'').trim(),save=num(k+'-save'),hit=save>=GOAL;
-  const inv=hit?.8:.5,hy=1-inv;
+  const mo=b+live,full=mo>0&&save>=mo*3;   /* 3+ months of expenses saved: emergency fund is done */
+  const inv=full?1:hit?.8:.5,hy=1-inv;
   $(k+'-billsum').textContent=fmt(b);
   $(k+'-inc').textContent=fmt(inc);$(k+'-k1').textContent='− '+fmt(b);$(k+'-k2').textContent='− '+fmt(live);$(k+'-month').textContent=fmt(left);
   $(k+'-check').textContent=fmt(lc);
@@ -259,9 +260,13 @@ function calc(k){
   $(k+'-ic').textContent=fmt(lc*inv);$(k+'-im').textContent=fmt(lm*inv);
   $(k+'-hc').textContent=fmt(lc*hy);$(k+'-hm').textContent=fmt(lm*hy);
   const need=GOAL-save,checks=lc*hy>0?Math.ceil(need/(lc*hy)):0;
-  $(k+'-rule').textContent=!saveTxt?'Enter your savings in Step 1 to set your split. Showing 50/50 for now.':hit?`You have ${fmt(save)} saved and you've reached the $1,500 starting goal, so your split is 80/20.`:`Under $1,500 saved, so your split is 50/50. Keep doing 50/50 until your HYSA reaches $1,500, then switch to 80/20.${checks?` That's ${fmt(need)} to go, about ${checks} check${checks>1?'s':''}.`:''}`;
-  const mo=b+live;
-  $(k+'-efund').textContent=`Ideally, build up 3 to 6 months of expenses${mo>0?` (about ${fmt(mo*3)} to ${fmt(mo*6)} for you)`:''}. The $1,500 goal is just a quick starting point.`;
+  const mos=mo>0?save/mo:0,need3=mo*3-save,checks3=lc*hy>0&&need3>0?Math.ceil(need3/(lc*hy)):0;
+  $(k+'-rule').textContent=!saveTxt?'Enter your savings in Step 1 to set your split. Showing 50/50 for now.'
+    :full?`You have ${fmt(save)} saved, about ${mos>=6?'6+':Math.floor(mos)} months of your expenses. Your emergency fund is covered, so invest 100% of what's left over.`
+    :hit?`You have ${fmt(save)} saved and you've reached the $1,500 starting goal, so your split is 80/20. Keep it up until your savings cover 3 months of expenses${mo>0?` (${fmt(mo*3)})`:''}, then invest 100%.${checks3?` That's about ${checks3} more check${checks3>1?'s':''}.`:''}`
+    :`Under $1,500 saved, so your split is 50/50. Keep doing 50/50 until your HYSA reaches $1,500, then switch to 80/20.${checks?` That's ${fmt(need)} to go, about ${checks} check${checks>1?'s':''}.`:''}`;
+  $(k+'-efund').textContent=full?`Your savings cover 3 to 6 months of expenses${mo>0?` (${fmt(mo*3)} to ${fmt(mo*6)} for you)`:''}. Keep them in your HYSA for emergencies and invest the rest.`
+    :`Ideally, build up 3 to 6 months of expenses${mo>0?` (about ${fmt(mo*3)} to ${fmt(mo*6)} for you)`:''}. The $1,500 goal is just a quick starting point. Once you have 3 months saved, invest 100% of what's left.`;
   if(k===cur){$('d-i').textContent=fmt(lc*inv);$('d-h').textContent=fmt(lc*hy)}
 }
 
