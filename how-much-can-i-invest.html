@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://ramoncook.com/how-much-can-i-invest.html">
+<title>How Much Can I Invest? Paycheck Calculator | Ramon Cook</title>
+<meta name="description" content="Free paycheck calculator: enter your pay, bills and spending money to see how much of every check you can invest and how much to put in a high-yield savings account.">
+<link rel="icon" href="profile.jpg">
+<script src="analytics.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f7f9,#0c1418);--card:light-dark(#fff,#142028);--ink:light-dark(#121212,#eef2f4);--mute:light-dark(#5b646a,#9fb0b8);--line:light-dark(#dfe6ea,#25343c);--slate:light-dark(#2e6f8e,#6fb3d4);--slatebg:light-dark(#2e6f8e,#24586f);--gold:light-dark(#8a6d1f,#a88a35);--red:light-dark(#d1150e,#ff6a5f);--panel:light-dark(#e9f0f4,#1b2a33)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark;--bg:#0b1117;--card:#121b24;--ink:#fff8ec;--mute:#d9ccb4;--line:rgba(255,255,255,.12);--slate:#2dd4bf;--slatebg:#0f766e;--gold:#b45309;--panel:#17232e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.1;margin:0}
+button,input{font:inherit;color:inherit}
+a{color:var(--slate)}
+:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.sitebar{max-width:1080px;margin:0 auto;padding:18px 18px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sitebar .brand{font:800 20px 'Bricolage Grotesque',Inter,sans-serif;color:var(--ink);text-decoration:none}
+.sitebar .brand span{color:#fcd34d}
+.sitebar nav{display:flex;gap:18px;font-weight:700;font-size:15px}
+.sitebar nav a{color:var(--mute);text-decoration:none}
+.sitebar nav a:hover{color:#fcd34d}
+.sitefoot{max-width:1080px;margin:0 auto;padding:20px 18px 110px;border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+.sitefoot nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:8px}
+.sitefoot a{color:var(--mute)}
+.sitefoot p{margin:6px 0}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap" rel="stylesheet">
+<div class="sitebar"><a class="brand" href="index.html">Ramon <span>Cook</span></a><nav aria-label="Main"><a href="index.html">Home</a><a href="about.html">About</a><a href="about.html#contact">Contact</a></nav></div>
+<style>
+header{max-width:1080px;margin:0 auto;padding:28px 18px 16px}
+.hrow{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;justify-content:space-between}
+header h1{font-size:clamp(30px,5vw,42px)}
+header p{margin:6px 0 0;color:var(--mute)}
+.priv{display:inline-flex;gap:8px;align-items:center;font-size:13px;color:var(--mute);margin-top:10px}
+.priv svg{flex:none;color:var(--slate)}
+.pickwrap{flex:0 1 auto}
+.pickwrap label{display:block;font-size:13px;font-weight:600;margin-bottom:4px;color:var(--mute)}
+.pick{display:grid;grid-template-columns:repeat(4,auto);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px}
+@media(max-width:560px){.pickwrap{flex:1 1 100%}.pick{grid-template-columns:1fr 1fr}}
+.pick button{min-height:44px;padding:0 14px;border:0;border-radius:9px;background:none;font-weight:600;cursor:pointer;color:var(--mute);white-space:nowrap}
+.pick button[aria-pressed=true]{background:var(--slatebg);color:#fff}
+</style>
+<header>
+  <div class="hrow">
+    <div>
+      <h1>How much can I invest?</h1>
+      <p>Three quick steps. Your results update as you type.</p>
+    </div>
+    <div class="pickwrap">
+      <label id="pick-label">How often are you paid?</label>
+      <div class="pick" role="group" aria-labelledby="pick-label">
+        <button id="pick-w" aria-pressed="false" data-f="w">Weekly</button>
+        <button id="pick-b" aria-pressed="true" data-f="b">Every 2 weeks</button>
+        <button id="pick-s" aria-pressed="false" data-f="s">Twice a month</button>
+        <button id="pick-m" aria-pressed="false" data-f="m">Monthly</button>
+      </div>
+    </div>
+  </div>
+  <div class="priv"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Private: nothing you type is sent anywhere. Answers are kept only in this browser so you can come back.</div>
+</header>
+
+<style>
+main{max-width:1080px;margin:0 auto;padding:0 18px 90px}
+.form{display:none}.form.on{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:20px;align-items:start}
+@media(max-width:860px){.form.on{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px}
+.head{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.head b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font-size:14px}
+.head h2{font-size:21px}
+.head span{margin-left:auto;font-weight:700;color:var(--slate)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
+@media(max-width:340px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.card{padding:16px}.grid{gap:10px}.f label{font-size:13px}}
+.f label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+.f small{font-weight:400;color:var(--mute)}
+.money{position:relative}
+.money::before{content:"$";position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--mute);font-weight:600}
+.money input{width:100%;height:46px;border:1.5px solid var(--line);border-radius:9px;background:var(--bg);padding:0 12px 0 26px;font-size:17px;font-weight:600}
+.money input:focus{border-color:var(--slate);outline:none;background:var(--card)}
+.tipline{margin:12px 0 0;font-size:14px;color:var(--mute)}
+.tipline strong{color:var(--red)}
+</style>
+<main id="forms"></main>
+
+<style>
+.res{position:sticky;top:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.top{background:var(--slatebg);color:#fff;padding:18px 20px}
+.top span{font-size:14px;opacity:.9}
+.top .n{display:block;font:700 44px/1.05 "Source Serif 4",Georgia,serif;margin:2px 0}
+.top.bad{background:var(--red)}
+.body{padding:16px 20px 18px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.split>div{border-radius:10px;padding:12px;color:#fff}
+.split .inv{background:var(--slatebg)}.split .hy{background:var(--gold)}
+.split span{font-size:14px;font-weight:600;display:block}
+.split b{font:700 28px/1.1 "Source Serif 4",Georgia,serif;display:block;margin:2px 0}
+.split small{font-size:13px;opacity:.95}
+.qs{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.qs button{flex:1 1 140px;min-height:40px;border:1px solid var(--line);background:var(--bg);border-radius:20px;font-size:14px;font-weight:600;cursor:pointer;color:var(--slate)}
+.status{font-size:14px;margin:12px 0 0;padding:10px 12px;background:var(--panel);border-radius:8px}
+.ef{font-size:13px;color:var(--mute);margin:8px 2px 0}
+.ef strong{color:var(--gold)}
+.rows{margin:14px 0 0;padding:0;list-style:none;font-size:14px}
+.rows li{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)}
+.rows li:last-child{border:0;font-weight:700}
+details{margin-top:10px;font-size:14px;border-top:1px solid var(--line);padding-top:10px}
+summary{cursor:pointer;font-weight:600;min-height:32px;display:flex;align-items:center}
+details p{margin:6px 0;color:var(--mute)}
+.acts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:14px}
+.acts button{min-height:44px;border-radius:9px;border:1.5px solid var(--ink);background:none;font-weight:600;cursor:pointer;font-size:14px;padding:0 6px}
+.acts button.pri{background:var(--ink);color:var(--card)}
+.fine{font-size:13px;color:var(--mute);margin:10px 0 0}
+.fine:empty{display:none}
+.cta{margin-top:14px;padding:14px;border-radius:10px;background:var(--panel);text-align:center}
+.cta p{margin:0 0 8px;font-weight:600}
+.cta a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:9px;background:var(--slatebg);color:#fff;font-weight:700;text-decoration:none}
+.dock{display:none}
+@media(max-width:860px){.dock{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--slatebg);color:#fff;padding:10px 18px calc(10px + env(safe-area-inset-bottom));justify-content:space-between;gap:12px;font-size:14px}.dock b{font-size:17px}}
+@media print{header .pickwrap,.dock,.acts,.qs,.cta,.priv{display:none!important}body{background:#fff}.form.on{grid-template-columns:1fr 1fr}.res{position:static}details{display:block}details>*{display:block}}
+</style>
+
+<style>
+dialog{border:0;border-radius:16px;padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 40px);background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(10,20,25,.55)}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 20px 0}
+.dh h3{font-size:24px}
+.x{width:44px;height:44px;border:0;border-radius:50%;background:var(--panel);font-size:22px;cursor:pointer;flex:none}
+.db{padding:8px 20px 20px}
+.db p{margin:8px 0}
+.banks{display:grid;gap:10px;margin:12px 0}
+.bank{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.bank h4{margin:0 0 2px;font-size:16px}
+.bank p{margin:0 0 8px;font-size:14px;color:var(--mute)}
+.bank a{display:inline-flex;min-height:40px;align-items:center;padding:0 14px;border-radius:8px;background:var(--slatebg);color:#fff;text-decoration:none;font-weight:600;font-size:14px}
+.small{font-size:13px;color:var(--mute)}
+</style>
+<dialog id="dlg-hysa" aria-labelledby="h-hysa">
+  <div class="dh"><h3 id="h-hysa">What's a HYSA?</h3><button class="x" data-close aria-label="Close">×</button></div>
+  <div class="db">
+    <p>A <strong>high-yield savings account</strong> is a savings account that pays much more interest than a regular bank savings account. Your money stays safe and easy to reach, and it is FDIC-insured up to the legal limit. It's the best home for your emergency fund.</p>
+    <p>Compare a few popular options and check each bank's current rate (APY):</p>
+    <div class="banks">
+      <div class="bank"><h4>Capital One 360 Performance Savings</h4><p>No fees and no minimum balance. Online, with branches and Capital One Cafés if you like in-person help.</p><a href="https://www.capitalone.com/bank/savings-accounts/online-performance-savings-account/" target="_blank" rel="noopener">See Capital One's rate</a></div>
+      <div class="bank"><h4>SoFi Savings</h4><p>No account fees. Comes with a checking account. The top rate needs direct deposit or qualifying deposits; without them the rate is lower.</p><a href="https://www.sofi.com/banking/savings-account/savings-account-interest-rates-apy/" target="_blank" rel="noopener">See SoFi's rate</a></div>
+      <div class="bank"><h4>Ally Savings Account</h4><p>No monthly fees or minimum. "Buckets" let you split savings by goal. Limit of 10 withdrawals per statement cycle.</p><a href="https://www.ally.com/bank/online-savings-account/" target="_blank" rel="noopener">See Ally's rate</a></div>
+    </div>
+    <p class="small">Rates change often, so compare today's APY before you choose. These are examples, not endorsements.</p>
+  </div>
+</dialog>
+<dialog id="dlg-inv" aria-labelledby="h-inv">
+  <div class="dh"><h3 id="h-inv">What does "invest" mean here?</h3><button class="x" data-close aria-label="Close">×</button></div>
+  <div class="db">
+    <p><strong>Investing</strong> means putting money into things like index funds or a retirement account, such as a 401(k) at work or a Roth IRA, so it can grow over many years.</p>
+    <p>Unlike a HYSA, investments go up and down in value. That's why this money should be money you won't need for at least a few years, and why your emergency savings stays in the HYSA.</p>
+    <p>A common starting point: if your job offers a 401(k) match, contribute enough to get the full match.</p>
+    <p class="small">This is general education, not financial advice.</p>
+  </div>
+</dialog>
+
+<footer class="sitefoot">
+<nav aria-label="Site"><a href="index.html">Home</a><a href="about.html">About</a><a href="high-yield-savings-account.html">What is a HYSA?</a><a href="open-a-brokerage-account.html">Open a brokerage account</a><a href="disclosure.html">Affiliate Disclosure</a><a href="privacy.html">Privacy Policy</a></nav>
+<p>For educational purposes only. Not financial, tax or legal advice.</p>
+</footer>
+<div class="dock" aria-hidden="true"><span>Invest <b id="d-i">$0</b> /check</span><span>HYSA <b id="d-h">$0</b> /check</span></div>
+
+<script>
+{
+/* ===== Your next-step button: put your link and wording here. Leave url empty to hide it. ===== */
+const CTA={heading:'Want help getting started?',button:'Book a 1-on-1 with me',url:'about.html#contact'};
+
+const bills=[['rent','Rent or mortgage'],['util','Utilities'],['phone','Phone & internet'],['car','Car payment'],['ins','Insurance'],['gas','Gas & transportation'],['food','Groceries'],['debt','Credit cards & loans'],['subs','Subscriptions'],['other','Childcare & other']];
+const cfg={
+  w:{name:'weekly',per:52,extra:'4 months a year have 5 paydays instead of 4'},
+  b:{name:'every 2 weeks',per:26,extra:'2 months a year have 3 paydays instead of 2'},
+  s:{name:'twice a month',per:24},
+  m:{name:'monthly',per:12}
+};
+const GOAL=1500,KEY='investform-v1';
+const fmt=n=>(n<0?'-':'')+'$'+Math.abs(Math.round(n)).toLocaleString('en-US');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const field=(id,label,note='')=>`<div class="f"><label for="${id}">${label}${note?` <small>${note}</small>`:''}</label><div class="money"><input id="${id}" inputmode="decimal" autocomplete="off" placeholder="0"></div></div>`;
+const cta=CTA.url?`<div class="cta"><p>${esc(CTA.heading)}</p><a href="${esc(CTA.url)}">${esc(CTA.button)}</a></div>`:'';
+
+document.getElementById('forms').innerHTML=Object.entries(cfg).map(([k,c])=>`
+<section class="form${k==='b'?' on':''}" id="form-${k}" aria-label="Paid ${c.name} form">
+ <div>
+  <div class="card">
+   <div class="head"><b>1</b><h2>Your money</h2></div>
+   <div class="grid">
+    ${field(k+'-pay','Average paycheck','after taxes')}
+    ${field(k+'-save','Savings you won\u2019t touch','0 if none')}
+   </div>
+  </div>
+  <div class="card">
+   <div class="head"><b>2</b><h2>Monthly bills</h2><span id="${k}-billsum">$0</span></div>
+   <div class="grid">${bills.map(([id,l])=>field(k+'-'+id,l)).join('')}</div>
+  </div>
+  <div class="card">
+   <div class="head"><b>3</b><h2>Bare-minimum living</h2></div>
+   ${field(k+'-live','Monthly spending money','toiletries, eating out, fun')}
+   <p class="tipline"><strong>Live below your means.</strong> Cancel unused subscriptions, shop around for phone and insurance, cook at home, and pay down high-interest cards. Every dollar cut gets invested.</p>
+  </div>
+ </div>
+ <aside class="res" aria-live="polite">
+  <div class="top" id="${k}-hero"><span>Left over every check</span><span class="n" id="${k}-check">$0</span><span id="${k}-msg">Enter your paycheck to begin.</span></div>
+  <div class="body">
+   <div class="split">
+    <div class="inv"><span>Invest <em id="${k}-pi"></em></span><b id="${k}-ic">$0</b><small>per check · <strong id="${k}-im">$0</strong>/mo</small></div>
+    <div class="hy"><span>HYSA <em id="${k}-ph"></em></span><b id="${k}-hc">$0</b><small>per check · <strong id="${k}-hm">$0</strong>/mo</small></div>
+   </div>
+   <div class="qs"><button data-open="dlg-inv">What does "invest" mean?</button><button data-open="dlg-hysa">What's a HYSA?</button></div>
+   <p class="status" id="${k}-rule"></p>
+   <p class="ef"><strong>Emergency fund:</strong> <span id="${k}-efund"></span></p>
+   <ul class="rows">
+    <li><span>Monthly take-home</span><span id="${k}-inc">$0</span></li>
+    <li><span>Bills</span><span id="${k}-k1">$0</span></li>
+    <li><span>Bare-minimum living</span><span id="${k}-k2">$0</span></li>
+    <li><span>Left per month</span><span id="${k}-month">$0</span></li>
+   </ul>
+   <details><summary>More tips</summary>
+    ${c.extra?`<p><strong>Bonus checks:</strong> ${c.extra}. Your bills are already covered those months, so put that whole extra check toward investing or your HYSA.</p>`:''}
+    <p><strong>Make it automatic:</strong> set up an automatic transfer on payday so the money moves before you can spend it.</p>
+    <p>Monthly amounts use ${c.per} checks a year ÷ 12. This is a budgeting guide, not financial advice.</p>
+   </details>
+   <div class="acts"><button class="pri" data-copy="${k}">Copy</button><button data-print>Print / PDF</button><button data-reset="${k}">Start over</button></div>
+   <p class="fine" id="${k}-copied"></p>
+   ${cta}
+  </div>
+ </aside>
+</section>`).join('');
+
+const $=id=>document.getElementById(id);
+const num=id=>{const v=parseFloat(($(id).value||'').replace(/[^0-9.]/g,''));return isFinite(v)?v:0};
+let cur='b';
+
+function calc(k){
+  const c=cfg[k],pay=num(k+'-pay'),inc=pay*c.per/12;
+  const b=bills.reduce((s,[id])=>s+num(k+'-'+id),0),live=num(k+'-live'),left=inc-b-live;
+  const lc=Math.max(left*12/c.per,0),lm=Math.max(left,0);
+  const saveTxt=($(k+'-save').value||'').trim(),save=num(k+'-save'),hit=save>=GOAL;
+  const inv=hit?.8:.5,hy=1-inv;
+  $(k+'-billsum').textContent=fmt(b);
+  $(k+'-inc').textContent=fmt(inc);$(k+'-k1').textContent='− '+fmt(b);$(k+'-k2').textContent='− '+fmt(live);$(k+'-month').textContent=fmt(left);
+  $(k+'-check').textContent=fmt(lc);
+  const bad=pay>0&&left<0;$(k+'-hero').classList.toggle('bad',bad);
+  $(k+'-msg').textContent=!pay?'Enter your paycheck to begin.':bad?`You're ${fmt(-left)} short each month. Cut bills first.`:'After bills and bare-minimum living.';
+  $(k+'-pi').textContent=Math.round(inv*100)+'%';$(k+'-ph').textContent=Math.round(hy*100)+'%';
+  $(k+'-ic').textContent=fmt(lc*inv);$(k+'-im').textContent=fmt(lm*inv);
+  $(k+'-hc').textContent=fmt(lc*hy);$(k+'-hm').textContent=fmt(lm*hy);
+  const need=GOAL-save,checks=lc*hy>0?Math.ceil(need/(lc*hy)):0;
+  $(k+'-rule').textContent=!saveTxt?'Enter your savings in Step 1 to set your split. Showing 50/50 for now.':hit?`You have ${fmt(save)} saved and you've reached the $1,500 starting goal, so your split is 80/20.`:`Under $1,500 saved, so your split is 50/50. Keep doing 50/50 until your HYSA reaches $1,500, then switch to 80/20.${checks?` That's ${fmt(need)} to go, about ${checks} check${checks>1?'s':''}.`:''}`;
+  const mo=b+live;
+  $(k+'-efund').textContent=`Ideally, build up 3 to 6 months of expenses${mo>0?` (about ${fmt(mo*3)} to ${fmt(mo*6)} for you)`:''}. The $1,500 goal is just a quick starting point.`;
+  if(k===cur){$('d-i').textContent=fmt(lc*inv);$('d-h').textContent=fmt(lc*hy)}
+}
+
+/* commas while typing, keeping the cursor in place */
+function commas(el){
+  const pos=el.selectionStart??el.value.length,before=el.value.slice(0,pos).replace(/[^0-9.]/g,'').length;
+  let raw=el.value.replace(/[^0-9.]/g,'');const dot=raw.indexOf('.');
+  if(dot>-1)raw=raw.slice(0,dot+1)+raw.slice(dot+1).replace(/\./g,'').slice(0,2);
+  const [i,d]=raw.split('.');
+  const out=(i?Number(i).toLocaleString('en-US'):(d!==undefined?'0':''))+(d!==undefined?'.'+d:'');
+  if(out===el.value)return;
+  el.value=out;let n=0,p=0;while(p<out.length&&n<before){if(/[0-9.]/.test(out[p]))n++;p++}
+  try{if(document.activeElement===el)el.setSelectionRange(p,p)}catch(_){}
+}
+
+/* remember answers in this browser only */
+function save(){try{const o={f:cur};document.querySelectorAll('#forms input').forEach(i=>{if(i.value)o[i.id]=i.value});localStorage.setItem(KEY,JSON.stringify(o))}catch(_){}}
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(_){return{}}}
+
+document.addEventListener('input',e=>{const t=e.target,k=t.id?.[0];if(t.closest?.('#forms')&&cfg[k]){commas(t);calc(k);save()}});
+
+function show(k){
+  cur=k;
+  for(const x in cfg){$('form-'+x).classList.toggle('on',x===k);$('pick-'+x).setAttribute('aria-pressed',x===k)}
+  calc(k);save();
+}
+document.querySelectorAll('.pick button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.f)));
+
+document.addEventListener('click',async e=>{
+  const el=e.target.closest('button');if(!el)return;
+  const d=el.dataset;
+  if(d.open){const g=$(d.open);try{g.showModal()}catch(_){g.setAttribute('open','')}}
+  if('close' in d)el.closest('dialog').close();
+  if('print' in d){try{window.print()}catch(_){}}
+  if(d.reset){$('form-'+d.reset).querySelectorAll('input').forEach(i=>i.value='');calc(d.reset);$(d.reset+'-copied').textContent='';save()}
+  if(d.copy){
+    const k=d.copy;
+    const lines=[`My investing plan (paid ${cfg[k].name})`,`Average check: ${fmt(num(k+'-pay'))}`,`Savings now: ${fmt(num(k+'-save'))}`,`Monthly bills: ${$(k+'-billsum').textContent}`,`Bare-minimum living: ${fmt(num(k+'-live'))}`,`Left over per check: ${$(k+'-check').textContent}`,`Invest ${$(k+'-pi').textContent}: ${$(k+'-ic').textContent} per check (${$(k+'-im').textContent}/mo)`,`HYSA ${$(k+'-ph').textContent}: ${$(k+'-hc').textContent} per check (${$(k+'-hm').textContent}/mo)`];
+    try{await navigator.clipboard.writeText(lines.join('\n'));$(k+'-copied').textContent='Copied. Paste it into a note or text to save it.'}
+    catch(_){$(k+'-copied').textContent='Copy was blocked here. Take a screenshot to save your results.'}
+  }
+});
+document.querySelectorAll('dialog').forEach(g=>g.addEventListener('click',e=>{if(e.target===g)g.close()}));
+
+const s=load();
+for(const id in s){const el=$(id);if(el&&el.tagName==='INPUT'&&el.closest('#forms'))el.value=s[id]}
+for(const k in cfg)calc(k);
+show(cfg[s.f]?s.f:'b');
+}
+</script>
+
+</body>
+</html>
